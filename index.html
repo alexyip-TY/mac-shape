@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAPE 發現你的特質 — 全套一站式評估與報告總覽（301 委身事奉課程）</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 55%, #0f766e);
+      color: #fff;
+      padding: 1.75rem 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.75rem; letter-spacing: 0.5px; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.94rem; }
+
+    /* Top Sticky Navigation Tabs */
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #cbd5e1;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0.55rem 0.75rem;
+      gap: 0.4rem;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+    .tab-btn.report-tab {
+      border-color: #0f766e;
+      color: #0f766e;
+    }
+    .tab-btn.report-tab.active {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: inline-block;
+    }
+    .tab-btn.done .status-dot { background: #10b981; }
+    .tab-btn.active .status-dot { background: #fde047; }
+
+    .toolbar-sub {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.45rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .mini-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #f1f5f9; }
+    .btn-sm.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+    .btn-sm.primary:hover { background: #115e59; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .step-banner {
+      padding: 1.1rem 1.35rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      color: #fff;
+    }
+    .step-banner h2 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+    .step-banner p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.35rem; color: #1e293b; }
+    .hint { font-size: 0.82rem; color: var(--muted); display: block; margin-bottom: 0.35rem; }
+    input[type="text"], input[type="email"], input[type="date"], textarea {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary-light); }
+    textarea { min-height: 72px; resize: vertical; }
+
+    /* Shared Quiz Styles */
+    .q-item { padding: 0.85rem 0; border-bottom: 1px solid #f1f5f9; }
+    .q-item:last-child { border-bottom: none; }
+    .q-text { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .q-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+      margin-right: 0.45rem;
+    }
+    .scale-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+    }
+    @media (max-width: 640px) { .scale-5 { grid-template-columns: 1fr; } }
+    .opt-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.5rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      text-align: center;
+      background: #fff;
+      user-select: none;
+      transition: all 0.12s;
+    }
+    .opt-box:hover { border-color: #64748b; background: #f8fafc; }
+    .opt-box input { display: none; }
+    .opt-box:has(input:checked) {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Heart Chips */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.5rem; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.75rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+    }
+    .chip input { display: none; }
+    .chip:has(input:checked) { background: #9f1239; border-color: #9f1239; color: #fff; font-weight: 600; }
+
+    /* Abilities Grid */
+    .abilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.65rem;
+    }
+    .ability-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+    }
+    .ability-card input { margin-top: 0.25rem; transform: scale(1.2); accent-color: #065f46; }
+    .ability-card:has(input:checked) { background: #ecfdf5; border-color: #059669; }
+
+    /* MBTI Choice Grid */
+    .choice-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    @media (max-width: 640px) { .choice-2 { grid-template-columns: 1fr; } }
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .choice-card input { accent-color: #5b21b6; transform: scale(1.15); }
+    .choice-card:has(input:checked) { background: #ede9fe; border-color: #6d28d9; color: #4c1d95; font-weight: 700; }
+
+    /* DISC Radio List */
+    .disc-opts { display: grid; gap: 0.45rem; }
+    .disc-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.85rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .disc-opt input { margin-top: 0.22rem; accent-color: #b45309; }
+    .disc-opt:has(input:checked) { background: #fef3c7; border-color: #d97706; font-weight: 600; }
+
+    /* Triple inputs & Verb bank */
+    .triple-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    @media (max-width: 600px) { .triple-inputs { grid-template-columns: 1fr; } }
+    .verb-bank {
+      display: flex; flex-wrap: wrap; gap: 0.35rem;
+      background: #fffbeb; padding: 0.65rem; border-radius: 8px; border: 1px dashed #fcd34d; margin-bottom: 0.5rem;
+    }
+    .verb-tag {
+      background: #fff; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 999px; cursor: pointer;
+    }
+    .verb-tag:hover { background: #fef3c7; font-weight: 700; }
+
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn-nav {
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-prev { background: #e2e8f0; color: #1e293b; }
+    .btn-prev:hover { background: #cbd5e1; }
+    .btn-next { background: #1e3a8a; color: #fff; }
+    .btn-next:hover { background: #2563eb; }
+    .btn-finish { background: #0f766e; color: #fff; }
+    .btn-finish:hover { background: #115e59; }
+
+    /* MASTER REPORT DASHBOARD (Matches MAC SHAPE-UK Report Overview) */
+    .report-header-box {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .mission-banner {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.15rem;
+    }
+    .col-4 { grid-column: span 4; }
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .col-4, .col-6, .col-8 { grid-column: span 12; }
+    }
+    .dash-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .dash-card h3 {
+      margin: 0 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .mini-table th, .mini-table td { border: 1px solid #e2e8f0; padding: 0.45rem 0.65rem; text-align: left; }
+    .mini-table th { background: #f8fafc; font-weight: 700; }
+    .bar-bg { background: #e2e8f0; height: 9px; border-radius: 999px; overflow: hidden; }
+    .bar-fg { height: 100%; background: #2563eb; border-radius: 999px; }
+    .pill-yes { background: #059669; color: #fff; padding: 0.1rem 0.45rem; border-radius: 4px; font-size: 0.78rem; font-weight: 700; }
+    .pill-no { color: #94a3b8; font-size: 0.78rem; }
+
+    @media print {
+      .nav-shell, .step-footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .step-panel { display: none !important; }
+      #panel-report { display: block !important; }
+      .dash-card { break-inside: avoid; box-shadow: none; border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SHAPE 發現你的特質 — 全套一站式評估系統</h1>
+  <p>301 委身事奉課程：靈命成長（000）＋ 屬靈恩賜（001）＋ 心志（002）＋ 能力（003）＋ 個性（004a/004b）＋ 經驗與使命宣言（005）</p>
+</header>
+
+<div class="nav-shell no-print">
+  <div class="nav-tabs" id="nav-tabs">
+    <button class="tab-btn active" data-step="0" onclick="goStep(0)"><span class="status-dot"></span>基本資料 &amp; 000 靈命</button>
+    <button class="tab-btn" data-step="1" onclick="goStep(1)"><span class="status-dot"></span>001 屬靈恩賜 (S)</button>
+    <button class="tab-btn" data-step="2" onclick="goStep(2)"><span class="status-dot"></span>002 屬靈心電圖 (H)</button>
+    <button class="tab-btn" data-step="3" onclick="goStep(3)"><span class="status-dot"></span>003 能力發現號 (A)</button>
+    <button class="tab-btn" data-step="4" onclick="goStep(4)"><span class="status-dot"></span>004a MBTI (P1)</button>
+    <button class="tab-btn" data-step="5" onclick="goStep(5)"><span class="status-dot"></span>004b DISC (P2)</button>
+    <button class="tab-btn" data-step="6" onclick="goStep(6)"><span class="status-dot"></span>005 經驗與使命 (E)</button>
+    <button class="tab-btn report-tab" data-step="7" onclick="openMasterReport()">📊 SHAPE 報告總覽</button>
+  </div>
+  <div class="toolbar-sub">
+    <div id="global-progress-text">已完成模組：0 / 7（系統會自動暫存您的作答進度）</div>
+    <div class="mini-actions">
+      <button type="button" class="btn-sm" onclick="fillAllDemo()">一鍵填入全套範例</button>
+      <button type="button" class="btn-sm" onclick="clearAllData()">清除全部資料</button>
+      <button type="button" class="btn-sm primary" onclick="openMasterReport()">立即彙整總覽報告</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STEP 0: PROFILE + 000 SPIRITUAL GROWTH -->
+  <div class="step-panel active" id="panel-0">
+    <div class="step-banner" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);">
+      <h2>起步：個人資料 ＆ 000 靈命成長 check-check</h2>
+      <p>事奉源於與神的關係。請先填寫基本資料，並完成五大屬靈習慣自我檢視（共 20 題，滿分 100 分）。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#1e3a8a;">受測者基本資料（將自動帶入最終報告總覽）</h3>
+      <div class="info-grid">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="userName">姓名 *</label>
+          <input type="text" id="userName" placeholder="請輸入您的中文或英文姓名" oninput="saveState()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="userEmail">電郵（E-mail）</label>
+          <input type="email" id="userEmail" placeholder="example@email.com" oninput="saveState()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="testDate">評估日期</label>
+          <input type="date" id="testDate" onchange="saveState()" />
+        </div>
+      </div>
+    </div>
+
+    <div id="container-000"></div>
+
+    <div class="step-footer">
+      <span style="color:var(--muted); font-size:0.88rem;">步驟 1 / 7：完成 000 靈命成長評估後進入「S - 屬靈恩賜」</span>
+      <button type="button" class="btn-nav btn-next" onclick="goStep(1)">下一步：001 屬靈恩賜大發掘 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 1: 001 SPIRITUAL GIFTS -->
+  <div class="step-panel" id="panel-1">
+    <div class="step-banner" style="background:linear-gradient(135deg,#0f766e,#0d9488);">
+      <h2>S（Spiritual Gifts）：001 屬靈恩賜大發掘（80 題）</h2>
+      <p>請按您真實的經歷與內心傾向作答（1 = 不是我的特性 ～ 5 = 真是我的特徵），系統將計算 16 項屬靈恩賜總分與排名。</p>
+    </div>
+    <div class="card" id="container-001"></div>
+    <div class="step-footer">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(0)">← 上一步：000 靈命成長</button>
+      <button type="button" class="btn-nav btn-next" onclick="goStep(2)">下一步：002 屬靈心電圖 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: 002 HEART -->
+  <div class="step-panel" id="panel-2">
+    <div class="step-banner" style="background:linear-gradient(135deg,#881337,#be123c);">
+      <h2>H（Heart）：002 屬靈心電圖（探測你的心志）</h2>
+      <p>「你要保守你心，勝過保守一切，因為一生的果效是由心發出。」（箴言 4:23）</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#881337;">第一部分：五個核心自問</h3>
+      <div class="form-group">
+        <label for="h_q1">1. 假如我不用計較做得怎樣，我最想為神做什麼？</label>
+        <textarea id="h_q1" placeholder="例如：帶領未信主親友認識耶穌、教導聖經真理、關懷社區弱勢群體..." oninput="saveState()"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="h_q2">2. 當我走到生命的盡頭，我希望自己能完成什麼事情，以致一生無悔？</label>
+        <textarea id="h_q2" placeholder="例如：看到全家人都信主得救、陪伴年青人生命成長..." oninput="saveState()"></textarea>
+      </div>
+      <div class="form-group">
+        <label>3. 你最想幫助哪些人？（可複選，或於下方補充）</label>
+        <div class="chip-group" id="h-target-chips">
+          <label class="chip"><input type="checkbox" value="兒童" onchange="saveState()" />兒童</label>
+          <label class="chip"><input type="checkbox" value="青少年／大專生" onchange="saveState()" />青少年／大專生</label>
+          <label class="chip"><input type="checkbox" value="職青／成年人" onchange="saveState()" />職青／成年人</label>
+          <label class="chip"><input type="checkbox" value="老人／長者" onchange="saveState()" />老人／長者</label>
+          <label class="chip"><input type="checkbox" value="弱者／貧困群體" onchange="saveState()" />弱者／貧困群體</label>
+          <label class="chip"><input type="checkbox" value="單親家庭" onchange="saveState()" />單親家庭</label>
+          <label class="chip"><input type="checkbox" value="初信者／慕道友" onchange="saveState()" />初信者／慕道友</label>
+          <label class="chip"><input type="checkbox" value="教會弟兄姊妹" onchange="saveState()" />教會弟兄姊妹</label>
+        </div>
+        <input type="text" id="h_q3_other" placeholder="其他想幫助的群體（選填）" oninput="saveState()" />
+      </div>
+      <div class="form-group">
+        <label>4. 我最喜愛什麼類型的事奉？（可複選，或於下方補充）</label>
+        <div class="chip-group" id="h-ministry-chips">
+          <label class="chip"><input type="checkbox" value="領詩敬拜" onchange="saveState()" />領詩敬拜</label>
+          <label class="chip"><input type="checkbox" value="帶查經／教導" onchange="saveState()" />帶查經／教導</label>
+          <label class="chip"><input type="checkbox" value="接待新朋友" onchange="saveState()" />接待新朋友</label>
+          <label class="chip"><input type="checkbox" value="關懷探訪" onchange="saveState()" />關懷探訪</label>
+          <label class="chip"><input type="checkbox" value="管理財務" onchange="saveState()" />管理財務</label>
+          <label class="chip"><input type="checkbox" value="事務／行政支援" onchange="saveState()" />事務／行政支援</label>
+          <label class="chip"><input type="checkbox" value="傳福音／佈道" onchange="saveState()" />傳福音／佈道</label>
+          <label class="chip"><input type="checkbox" value="社區服事" onchange="saveState()" />社區服事</label>
+        </div>
+        <input type="text" id="h_q4_other" placeholder="其他喜愛的事奉類型（選填）" oninput="saveState()" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="h_q5">5. 我最希望在小組或教會裡有何服事？</label>
+        <textarea id="h_q5" placeholder="例如：在小組中接待新朋友、帶領查經、關懷軟弱肢體..." oninput="saveState()"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#881337;">第二部分：心志的總結（三方面濃縮你的心志）</h3>
+      <div class="form-group">
+        <label for="h_sum_work">工作類型（我最希望為神做的事情是什麼？）</label>
+        <input type="text" id="h_sum_work" placeholder="例：傳福音、教導、編輯、管理、領詩、探訪..." oninput="saveState()" />
+      </div>
+      <div class="form-group">
+        <label for="h_sum_people">服事對象（我最希望幫助的人是誰？）</label>
+        <input type="text" id="h_sum_people" placeholder="例：兒童、老人、弱者、單親、年青人、教友..." oninput="saveState()" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="h_sum_ideal">事奉理想（我想達成的核心目的與異象）</label>
+        <input type="text" id="h_sum_ideal" placeholder="例：令弱者被扶持、帶領家人及好友信主..." oninput="saveState()" />
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(1)">← 上一步：001 屬靈恩賜</button>
+      <button type="button" class="btn-nav btn-next" onclick="goStep(3)">下一步：003 能力發現號 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: 003 ABILITIES -->
+  <div class="step-panel" id="panel-3">
+    <div class="step-banner" style="background:linear-gradient(135deg,#065f46,#059669);">
+      <h2>A（Abilities）：003 能力發現號（26 項才華檢視）</h2>
+      <p>勾選您在工作、家庭或日常生活中具備的才華與技能，並用 3 個詞彙總結您的核心才能。</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 style="margin:0; color:#065f46;">發掘你的才能（請勾選具備項目）</h3>
+        <span id="ability-count-badge" style="background:#d1fae5; color:#065f46; padding:0.25rem 0.75rem; border-radius:999px; font-weight:700; font-size:0.86rem;">已選 0 / 26 項</span>
+      </div>
+      <div class="abilities-grid" id="container-003"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#065f46;">總結我的才能（請用 3 個詞彙總結您的才能）</h3>
+      <div class="triple-inputs">
+        <input type="text" id="a_word1" placeholder="才能總結詞彙 1（例：分析力強）" oninput="saveState()" />
+        <input type="text" id="a_word2" placeholder="才能總結詞彙 2（例：善於聆聽）" oninput="saveState()" />
+        <input type="text" id="a_word3" placeholder="才能總結詞彙 3（例：活動策劃）" oninput="saveState()" />
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(2)">← 上一步：002 屬靈心電圖</button>
+      <button type="button" class="btn-nav btn-next" onclick="goStep(4)">下一步：004a MBTI 性格問卷 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: 004a MBTI -->
+  <div class="step-panel" id="panel-4">
+    <div class="step-banner" style="background:linear-gradient(135deg,#4c1d95,#6d28d9);">
+      <h2>P（Personality - 1）：004a MBTI 快速性格問卷（28 題）</h2>
+      <p>請在每組二選一中選出最貼近真實的您，系統將自動計算 E/I、S/N、T/F、J/P 四維度比分與 16 型人格。</p>
+    </div>
+    <div id="container-004a"></div>
+    <div class="step-footer">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(3)">← 上一步：003 能力發現號</button>
+      <button type="button" class="btn-nav btn-next" onclick="goStep(5)">下一步：004b DISC 測驗 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: 004b DISC -->
+  <div class="step-panel" id="panel-5">
+    <div class="step-banner" style="background:linear-gradient(135deg,#92400e,#d97706);">
+      <h2>P（Personality - 2）：004b DISC 行為風格測驗（20 題）</h2>
+      <p>請選出每題中最符合您自然反應的選項，系統將分析您的老虎（D）、孔雀（I）、無尾熊（S）或貓頭鷹（C）特質。</p>
+    </div>
+    <div class="card" id="container-004b"></div>
+    <div class="step-footer">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(4)">← 上一步：004a MBTI 問卷</button>
+      <button type="button" class="btn-nav btn-next" onclick="goStep(6)">下一步：005 經驗約談與使命宣言 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 6: 005 EXPERIENCES + MISSION STATEMENT -->
+  <div class="step-panel" id="panel-6">
+    <div class="step-banner" style="background:linear-gradient(135deg,#78350f,#b45309);">
+      <h2>E（Experiences）：005 經驗約談 ＆ 編寫人生使命宣言</h2>
+      <p>回溯神在您生命中留下的五大經歷，並結合 S.H.A.P.E. 特質寫下您的個人事奉使命宣言。</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#92400e;">第一部分：五大人生經驗回溯</h3>
+      <div class="form-group">
+        <label for="e_spiritual">1. 屬靈經驗（重生得救、神同在、禱告蒙應允與引導的經歷）</label>
+        <textarea id="e_spiritual" oninput="saveState()"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="e_painful">2. 痛苦經驗（試煉、病患、困擾、失敗等，神如何安慰您使您能安慰他人）</label>
+        <textarea id="e_painful" oninput="saveState()"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="e_edu">3. 教育經驗（最喜愛的科目、專業課程、技能與知識）</label>
+        <textarea id="e_edu" oninput="saveState()"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="e_work">4. 工作經驗（最能發揮才華與個性的工作崗位與成就）</label>
+        <textarea id="e_work" oninput="saveState()"></textarea>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="e_ministry">5. 事奉經驗（過去在教會或群體中最喜樂、有效助人的服事）</label>
+        <textarea id="e_ministry" oninput="saveState()"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; color:#92400e;">第二部分：編寫人生使命宣言（4 個核心重點）</h3>
+      <div class="form-group">
+        <label>1. 運用自己的長處（3 個個人才華／特質詞彙）</label>
+        <div class="triple-inputs">
+          <input type="text" id="m_t1" placeholder="特質 1（例：智慧）" oninput="saveState()" />
+          <input type="text" id="m_t2" placeholder="特質 2（例：聰敏）" oninput="saveState()" />
+          <input type="text" id="m_t3" placeholder="特質 3（例：真誠）" oninput="saveState()" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>2. 認清渴求的品格素質（3 個追求質素詞彙）</label>
+        <div class="triple-inputs">
+          <input type="text" id="m_q1" placeholder="質素 1（例：熱情）" oninput="saveState()" />
+          <input type="text" id="m_q2" placeholder="質素 2（例：果斷）" oninput="saveState()" />
+          <input type="text" id="m_q3" placeholder="質素 3（例：勇敢）" oninput="saveState()" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>3. 你的行動傾向（點擊參考動詞或自行輸入 3 個動詞）</label>
+        <div class="verb-bank" id="verb-bank"></div>
+        <div class="triple-inputs">
+          <input type="text" id="m_v1" placeholder="動詞 1（例：指導）" oninput="saveState()" />
+          <input type="text" id="m_v2" placeholder="動詞 2（例：教導）" oninput="saveState()" />
+          <input type="text" id="m_v3" placeholder="動詞 3（例：鼓舞）" oninput="saveState()" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="m_dream">4. 夢想對神國的貢獻（最終達致的事奉理想）</label>
+        <input type="text" id="m_dream" placeholder="例：啟導生命，建立相愛門徒群體" oninput="saveState()" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="m_final">5. 撮成一句精簡的「人生使命宣言」（建議不多於 20 字）</label>
+        <input type="text" id="m_final" placeholder="例：真誠勇敢、生命結連，宣教培育主的門徒。" oninput="saveState()" />
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(5)">← 上一步：004b DISC 測驗</button>
+      <button type="button" class="btn-nav btn-finish" onclick="openMasterReport()">完成所有評估！生成《SHAPE 發現你的特質報告總覽》 →</button>
+    </div>
+  </div>
+
+  <!-- STEP 7: MASTER REPORT DASHBOARD -->
+  <div class="step-panel" id="panel-7">
+    <div id="panel-report">
+      <div class="report-header-box">
+        <div>
+          <div style="font-size:0.85rem; opacity:0.85; letter-spacing:1px;">301 委身事奉課程 — 個人特質總覽儀表板</div>
+          <h2 style="margin:0.2rem 0; font-size:1.65rem;">SHAPE 發現你的特質 報告總覽</h2>
+          <div id="rep-user-info" style="font-size:0.92rem; opacity:0.95;"></div>
+        </div>
+        <div class="no-print" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" onclick="exportJSON()">匯出備份檔 (.json)</button>
+          <button type="button" class="btn-sm primary" style="background:#10b981; border-color:#10b981; font-size:0.92rem; padding:0.5rem 1rem;" onclick="window.print()">🖨️ 列印 / 儲存完整 PDF 報告</button>
+        </div>
+      </div>
+
+      <!-- Mission Statement Highlight -->
+      <div class="mission-banner" id="rep-mission-box"></div>
+
+      <!-- 3-Column / 12-Grid Dashboard mirroring MAC SHAPE-UK Report Overview PDF -->
+      <div class="dashboard-grid">
+        <!-- Column 1 (4 cols): 001 Spiritual Gifts -->
+        <div class="dash-card col-4">
+          <h3 style="color:#0f766e;"><span>001 屬靈恩賜大發掘 (S)</span><span style="font-size:0.8rem; color:#64748b;">滿分 25</span></h3>
+          <div id="rep-001-top" style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:0.85rem;"></div>
+          <div id="rep-001-table"></div>
+        </div>
+
+        <!-- Column 2 (4 cols): 000 Spiritual Growth + 002 Heart + 003 Abilities -->
+        <div class="dash-card col-4">
+          <h3 style="color:#1e3a8a;"><span>000 靈命成長 check-check</span><span style="font-size:0.8rem; color:#64748b;">滿分 100</span></h3>
+          <div id="rep-000-box" style="margin-bottom:1.25rem;"></div>
+
+          <h3 style="color:#881337;"><span>002 屬靈心電圖 — 心志總結 (H)</span></h3>
+          <div id="rep-002-box" style="margin-bottom:1.25rem;"></div>
+
+          <h3 style="color:#065f46;"><span>003 能力發現號 (A)</span></h3>
+          <div id="rep-003-box"></div>
+        </div>
+
+        <!-- Column 3 (4 cols): 004a MBTI + 004b DISC + 005 Experiences -->
+        <div class="dash-card col-4">
+          <h3 style="color:#5b21b6;"><span>004a MBTI 快速性格問卷 (P1)</span></h3>
+          <div id="rep-004a-box" style="margin-bottom:1.25rem;"></div>
+
+          <h3 style="color:#b45309;"><span>004b DISC 行為風格測驗 (P2)</span></h3>
+          <div id="rep-004b-box" style="margin-bottom:1.25rem;"></div>
+
+          <h3 style="color:#78350f;"><span>005 人生經驗摘要 (E)</span></h3>
+          <div id="rep-005-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer no-print">
+      <button type="button" class="btn-nav btn-prev" onclick="goStep(6)">← 返回修改問卷內容</button>
+      <button type="button" class="btn-nav btn-finish" onclick="window.print()">🖨️ 列印 / 匯出 PDF 報告總覽</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== DATA DEFINITIONS ====================
+const SPIRITUAL_DIMS = [
+  { name: "渴慕神言（靈修讀經）", qs: ["我有穩定且規律的個人靈修與讀經時間。", "讀經時，我會思想神的話語如何應用在日常生活中。", "面對人生困惑或抉擇時，我會先尋求聖經真理的指引。", "我渴望透過主日崇拜或課程更深入認識聖經真理。"] },
+  { name: "親近主面（禱告仰望）", qs: ["我每天都會花時間向神禱告、感恩與交託。", "在憂慮或壓力下，我能藉著禱告把重擔卸給神並得著平安。", "除了為自己祈求，我也常為教會、牧者及有需要的人代禱。", "我操練在禱告中安靜聆聽神的提醒與聖靈的感動。"] },
+  { name: "肢體相交（小組教會）", qs: ["我穩定參與主日崇拜，視敬拜神為生命的首要次序。", "我積極投入教會小組或團契生活，與弟兄姊妹建立信任關係。", "當與肢體意見不同或出現摩擦時，我願意學習寬恕與彼此接納。", "我樂意在小組中真誠分享生命見證與軟弱，互相扶持。"] },
+  { name: "廣傳福音（見證使命）", qs: ["我在家人、朋友或同事面前，活出誠實、良善的基督徒品格。", "我常為身邊尚未信主的親友禱告，盼望他們認識耶穌。", "當有機會時，我願意與人分享自己的信主經歷或信仰盼望。", "我樂意邀請新朋友參與教會聚會或福音性活動。"] },
+  { name: "愛心服事（委身管家）", qs: ["我明白每一位信徒都是事奉者，願意回應神的呼召參與服事。", "我願意按神所賜的時間、金錢與恩賜作忠心的好管家。", "在日常或教會中看見別人的需要時，我樂意主動伸出援手。", "我渴望發掘神給我的獨特特色（S.H.A.P.E.），在合適崗位服事。"] }
+];
+
+const QUESTIONS_001 = [
+  "我有能力能夠有效率地將各種想法、資源、時間以及人員組織起來。",
+  "我願意研讀並且預備教導的事工。",
+  "我能夠將上帝的真理運用到特定的場合中。",
+  "我有上帝所賜予的能力來幫助別人、使他（她）們能夠在信心上有所成長。",
+  "我擁有一種特殊的能力、能夠傳達救恩的真理。",
+  "在有需要的時候，我有能力能夠做重要的決定。",
+  "我能夠敏銳於人們所受的傷害。",
+  "我能夠經由透過與人分享我所擁有的來滿足他人的需要、而能夠經驗到其中的喜樂。",
+  "我享受研讀。",
+  "我已能（也曾有過）傳達上帝有關警告與審判的消息。",
+  "我有能力可以察覺出人們（以及行動、運動）的真正動機為何。",
+  "我有一種特別的能力、能夠在艱困的情況下、依然信靠上帝。",
+  "我有強烈的渴望、能在新教會的創建上有所貢獻。",
+  "我會採取行動去滿足實際上的需要，而不只是在談論或是計畫如何去協助。",
+  "我能享受在我家裡款待賓客。",
+  "我可以調適我自己的引導準則，以便配合那些與我一起配搭的成熟基督徒。",
+  "我能夠委任他人、並且指派有意義的事工。",
+  "我有能力、而且渴望去教導。",
+  "我通常能夠正確地分析狀況。",
+  "我天生就有鼓舞別人的傾向。",
+  "我樂意採取主動來幫助其他基督徒在信心上有所成長。",
+  "我有敏銳的感受、能察覺到他人的情感，例如，孤單、痛苦、恐懼、忿怒等。",
+  "我是個樂意的捐贈者。",
+  "我願意花時間去挖掘事實。",
+  "我感受到我有來自於上帝要傳達給其他人的消息。",
+  "當一個人是真誠（誠實）時，我能夠分辨的出來。",
+  "我是個有異象的人，而且有能力將異象以一種能夠感染別人去將此異象實現的方式來傳遞異象。",
+  "我樂意去順服上帝的旨意、而不是去質疑和猶豫。",
+  "我喜歡更積極的參與將福音傳到其他地方。",
+  "為那些有需要的人們做些甚麼，會令我快樂。",
+  "我可以成功的讓一個組群喜樂地去實行它自己組群的事工。",
+  "我能夠讓陌生人覺得自在。",
+  "我有能力計畫學習方式。",
+  "我可以識別出那些需要鼓勵的人。",
+  "我（曾經）訓練基督徒、使他（她）們成為更加願意順服的基督門徒。",
+  "我樂意去做任何能讓其他人來到基督面前的事。",
+  "我能夠吸引那些受了傷的人來我這兒。",
+  "我是個慷慨的捐贈者。",
+  "我有能力去發現新的真理。",
+  "對於一些使得我去表達看法的事件和人們，我有來自聖經的屬靈見解。",
+  "當一個人所行的與上帝的旨意一致時，我能夠感受的到。",
+  "即便事件看起來灰暗，我依然能夠信靠上帝。",
+  "我能夠確定上帝想要一個組群往哪裡去，同時能協助那個組群到達那裡。",
+  "我有強烈的渴望、去將福音帶到那些從未聽過的地方。",
+  "我享受去接觸那些在我的教會和社區內的新朋友。",
+  "我是敏銳於人們的需要。",
+  "我已經有能力去做有功效而且有效率的計畫，以完成組群的目標。",
+  "當基督徒夥伴們在面臨困難抉擇的掙扎中時，我經常被諮商。",
+  "我思索著如何安慰、鼓勵在我的會眾中的人。",
+  "我能夠為別人提供屬靈的方向。",
+  "我能夠將福音以一種方式呈現給那些尚未相信的人，而他（她）們會接受主以及祂的救恩。",
+  "我擁有一種不尋常的能耐去瞭解那些在患難中的人的感受。",
+  "我具有一種強烈的管家意識，是基於認為上帝是擁有萬物。",
+  "我能（曾）將直接來自上帝的消息傳遞給其他人。",
+  "當一個人行在上帝的引導下時，我能夠感受的出來。",
+  "我不斷地試著行在上帝的旨意中，並且預備為祂所用。",
+  "我覺得我應該要將福音帶給那些尚未相信耶穌的人們。",
+  "我能敏銳的洞察到別人物質上的需要。",
+  "我精湛於安排正面的、準確的行動步驟。",
+  "在教會中我喜歡認識新朋友、並且讓他（她）們感到受歡迎。",
+  "我能夠用別人能夠瞭解的方式來解釋聖經。",
+  "通常我能夠看見問題的屬靈解決方案。",
+  "我歡迎有任何機會來說明那些需要安慰、慰藉、鼓勵與協談的人。",
+  "與尚未相信耶穌的人分享福音、我覺得很自在。",
+  "我能夠影響別人去達到上帝給予他（她）們的最高潛能。",
+  "我可以辨識出在他人裡面壓力、困惱的消息。",
+  "我渴望大方地、不做作地為那些值得的事工、計畫來奉獻。",
+  "我能夠將許多事實組織成有意義的關聯。",
+  "上帝給我消息去傳給祂的子民。",
+  "當人們在談論他（她）們的宗教經驗時，我有能夠感受的出他（她）們是否真誠。",
+  "我能夠享受介紹福音給那些不同文化、不同背景的人。",
+  "我能夠享受做一些幫助別人的小事。",
+  "我可以提供清楚、不複雜的介紹。",
+  "我能夠將聖經的真理應用到我教會中特殊的需要。",
+  "上帝透過我去鼓勵別人過個像基督一樣的生命。",
+  "我感受到有需要去協助其他人、讓他（她）們在事工上更有果效。",
+  "我喜歡與那些還不認識耶穌的人談論耶穌。",
+  "我有能耐能夠讓陌生人在我家裡覺得舒適。",
+  "我有廣泛的研究資源、而且知道如何保護資訊。",
+  "我確實感受的到即使是當一種情況似乎是不可能時，它將會變成上帝的榮耀。"
+];
+
+const GIFTS_001 = [
+  { zh: "領導", q: [6, 16, 27, 43, 65] },
+  { zh: "治理", q: [1, 17, 31, 47, 59] },
+  { zh: "教導", q: [2, 18, 33, 61, 73] },
+  { zh: "知識", q: [9, 24, 39, 68, 79] },
+  { zh: "智慧", q: [3, 19, 48, 62, 74] },
+  { zh: "先知講道", q: [10, 25, 40, 54, 69] },
+  { zh: "辨別", q: [11, 26, 41, 55, 70] },
+  { zh: "鼓勵/勸勉", q: [20, 34, 49, 63, 75] },
+  { zh: "牧養", q: [4, 21, 35, 50, 76] },
+  { zh: "信心", q: [12, 28, 42, 56, 80] },
+  { zh: "傳福音", q: [5, 36, 51, 64, 77] },
+  { zh: "使徒恩賜", q: [13, 29, 44, 57, 71] },
+  { zh: "服務/助人", q: [14, 30, 46, 58, 72] },
+  { zh: "憐憫", q: [7, 22, 37, 52, 66] },
+  { zh: "施予", q: [8, 23, 38, 53, 67] },
+  { zh: "款待", q: [15, 32, 45, 60, 78] }
+];
+
+const ABILITIES_003 = [
+  { name: "表演才華", desc: "演出、舞蹈、講話、魔術" },
+  { name: "徵召才華", desc: "邀請他人、推動他人" },
+  { name: "採訪報導才華", desc: "發現他人的實況、形像" },
+  { name: "研究才華", desc: "閱讀、搜集資料" },
+  { name: "藝術才華", desc: "畫圖、攝影" },
+  { name: "美術才華", desc: "設計、創作影像" },
+  { name: "評估才華", desc: "分析資料、作出結論" },
+  { name: "計劃才華", desc: "策劃、設計、組織節目及活動" },
+  { name: "管理才華", desc: "監督別人完成工作，協調相關細節" },
+  { name: "輔導才華", desc: "聆聽、鼓勵、敏感他人反應" },
+  { name: "教導才華", desc: "解釋、示範、指導、訓練" },
+  { name: "寫作才華", desc: "文章、書信、書冊" },
+  { name: "編輯才華", desc: "校對、修改" },
+  { name: "促銷才華", desc: "宣傳、廣告" },
+  { name: "修理才華", desc: "修補、復原、維修" },
+  { name: "烹飪才華", desc: "為大小團體烹煮食物" },
+  { name: "機械運作才華", desc: "使用工具、機械" },
+  { name: "資源開發才華", desc: "善於尋找資源" },
+  { name: "會計才華", desc: "善於處理數字、資料、金錢" },
+  { name: "分類才華", desc: "有系統地分類，如書冊、檔案，使人易找到" },
+  { name: "公關才華", desc: "有禮地處理別人的抱怨" },
+  { name: "歡迎才華", desc: "表達溫情、發展信任關係" },
+  { name: "音樂才華", desc: "獻唱、指揮、作曲" },
+  { name: "園藝才華", desc: "栽種、綠化與植物照料" },
+  { name: "裝飾才華", desc: "空間佈置、美化環境" },
+  { name: "記憶及其他才華", desc: "記憶力強、資訊整理或其他特殊技能" }
+];
+
+const MBTI_DIMS = [
+  {
+    cL: "E", nL: "Extrovert 外向", cR: "I", nR: "Introvert 內向", title: "維度一：精力來源（E 外向 vs I 內向）",
+    items: [
+      { p: "在聚會或團契活動中，我通常會：", l: "主動與不同人交談，越聊越有精神", r: "與少數熟人深談，人多時容易感到疲倦" },
+      { p: "當我有新想法或遇到問題時，我傾向：", l: "一邊說出來與人討論、一邊整理思路", r: "先在腦中安靜思考成熟後才表達" },
+      { p: "忙碌了一整週後，我最理想的充電方式是：", l: "約朋友吃飯、參加戶外或群體活動", r: "享受獨處時光，看書、聽音樂或靜思" },
+      { p: "認識新朋友時，別人通常覺得我：", l: "熱情開放、很容易打開話匣子", r: "文靜慢熱、需要時間熟絡才敞開心扉" },
+      { p: "在小組分享討論中，我通常：", l: "樂於率先發言並帶動氣氛", r: "先聆聽別人的意見，有深思時才說" },
+      { p: "我的社交圈子比較接近：", l: "認識許多不同背景的朋友，社交面廣", r: "重質不重量，擁有幾位知心密友" },
+      { p: "處理外在事務與內心世界時，我更注重：", l: "外在環境的互動、行動與體驗", r: "內在的思想、感受與深度反思" }
+    ]
+  },
+  {
+    cL: "S", nL: "Sensing 實感", cR: "N", nR: "iNtuitive 直覺", title: "維度二：認知方式（S 實感 vs N 直覺）",
+    items: [
+      { p: "學習新事物或事奉技能時，我更喜歡：", l: "有清楚步驟、實際範例與具體操作指引", r: "先掌握整體概念、原理與背後意義" },
+      { p: "面對一件事情，我首先關注的是：", l: "眼前的事實、細節與現實可行性", r: "未來的可能性、大方向與創新空間" },
+      { p: "別人形容我的思維方式比較：", l: "務實穩健、腳踏實地、注重經驗", r: "富有想像力、喜歡聯想與探索新點子" },
+      { p: "閱讀文章或聽講道時，我更欣賞：", l: "條理分明、貼近日常生活的具體應用", r: "充滿啟發性、象徵意義與前瞻異象" },
+      { p: "處理日常工作時，我傾向：", l: "沿用經證實有效的方法把細節做好", r: "嘗試改良流程或構思全新的做法" },
+      { p: "描述一件事物時，我習慣：", l: "準確交代時間、地點、人物與經過", r: "用比喻、整體感覺或意義來形容" },
+      { p: "我比較信任：", l: "親眼所見、親身經歷與確鑿證據", r: "直覺洞察、靈感與事物之間的關連" }
+    ]
+  },
+  {
+    cL: "T", nL: "Thinking 理性", cR: "F", nR: "Feeling 感性", title: "維度三：判斷準則（T 理性 vs F 感性）",
+    items: [
+      { p: "作重要決定時，我主要依據：", l: "客觀邏輯、利弊分析與公平原則", r: "個人價值觀、人際和諧與他人感受" },
+      { p: "當朋友向我傾訴煩惱時，我第一反應是：", l: "幫他分析問題癥結並提供解決方案", r: "先同理他的情緒，給予安慰與陪伴" },
+      { p: "在團隊合作出現分歧時，我認為更重要的是：", l: "找出最合理、有效率且符合原則的方案", r: "顧全大局的關係與每個人的感受" },
+      { p: "別人讚賞我時，我更開心聽到：", l: "「你分析得很精準、做事很專業！」", r: "「你很體貼、很懂得照顧別人需要！」" },
+      { p: "面對需要指出別人錯誤的情況，我傾向：", l: "坦率直接地指正，對事不對人", r: "委婉表達，盡量顧及對方的自尊與感受" },
+      { p: "我較容易被哪種講話打動：", l: "論據充分、邏輯嚴密的理性分析", r: "真摯動人、充滿溫度與生命故事的分享" },
+      { p: "在事奉崗位上，我最看重：", l: "制度清晰、目標達成與事工果效", r: "團隊氣氛溫暖、彼此鼓勵與生命連結" }
+    ]
+  },
+  {
+    cL: "J", nL: "Judging 判斷", cR: "P", nR: "Perceiving 觀視", title: "維度四：處事態度（J 判斷 vs P 觀視）",
+    items: [
+      { p: "籌備活動或旅行時，我習慣：", l: "事前擬定詳細日程與清單，按部就班執行", r: "保留彈性空間，隨遇而安、看情況調整" },
+      { p: "面對截止日期（Deadline），我通常：", l: "提早規劃並分階段完成，不喜歡拖到最後", r: "在最後關頭壓力下往往靈感與效率最高" },
+      { p: "當原定計劃突然被打亂時，我的感覺是：", l: "感到不自在或焦慮，希望能盡快重新安排", r: "覺得沒關係，順應變化有時反而有驚喜" },
+      { p: "在作出決定之前，我通常：", l: "希望盡快拍板定案，事情確定下來才安心", r: "喜歡多收集資訊、保持開放選項直到必要時" },
+      { p: "我的桌面或日常物品擺放風格比較：", l: "整齊有條理、分類清楚，用完放回原位", r: "隨性自然，只要自己知道東西在哪裡就好" },
+      { p: "週末或假期的安排，我更喜歡：", l: "事先約好行程，清楚知道當天要做什麼", r: "睡醒後再決定當天的心情與去向" },
+      { p: "對於規則與標準作業程序（SOP），我認為：", l: "明確的規則能讓大家有依循、做事更有效率", r: "規則應該有彈性，視乎不同情境靈活變通" }
+    ]
+  }
+];
+
+const MBTI_DESC = {
+  "ISTJ": "沉靜認真、貫徹始終的實干者：講求實際、注重事實和有責任感，做事有次序有條理，重視傳統與忠誠。",
+  "ISFJ": "忠誠細心、溫暖守護的照顧者：沉靜友善、謹慎盡責，細心記著所重視的人的微小事情，營造和諧秩序。",
+  "INFJ": "洞察人心、堅守理想的引導者：探索意念與關係背後的意義，對人有洞察力，有條理且果斷地實踐價值理念。",
+  "INTJ": "具創意頭腦、高瞻遠矚的策略家：很快掌握事物發展規律並想出長遠方向，獨立自主、有高水準工作表現。",
+  "ISTP": "冷靜觀察、靈活解難的實踐者：容忍有彈性，遇問題迅速找出可行解決方案，重視前因後果與效率。",
+  "ISFP": "仁慈敏感、忠於內心的藝術家：友善仁慈，欣賞周遭發生的事，忠於個人價值觀，不喜歡爭論和衝突。",
+  "INFP": "真誠包容、啟發潛能的理想主義者：忠於內在價值觀，好奇心強、看到事情可能性，協助別人發展潛能。",
+  "INTP": "深思熟慮、熱愛真理的分析家：喜歡理論與抽象思維，在感興趣範疇內能專注深入地解決問題。",
+  "ESTP": "講求實際、積極行動的應變者：專注即時效益與「此時此地」，透過親身實踐達到最佳學習效果。",
+  "ESFP": "熱情友善、充滿活力的樂天派：熱愛生命與人，富靈活性與即興能力，喜歡與人共事並帶動氣氛。",
+  "ENFP": "熱心洋溢、充滿創意的鼓舞者：富想像力，能很快找出事件關連性，樂於欣賞和支持別人。",
+  "ENTP": "思想敏捷、勇於創新的挑戰者：機靈能激勵他人，善於隨機應變應付新挑戰，靈活處理新事物。",
+  "ESTJ": "果斷務實、高效組織的執行者：講求實際，很快作出可行決定，能安排計劃並組織人員高效達成目標。",
+  "ESFJ": "有愛心盡責、營造和諧的關顧者：有愛心、合作盡責，渴望和諧環境，注意別人日常需要並努力供應。",
+  "ENFJ": "溫情敏銳、啟發成長的領袖：有同情心和責任感，看到每個人的潛質並積極協助個人與組別成長。",
+  "ENTJ": "坦率果斷、統籌全局的領導者：樂於領導，善於制定長遠計劃與目標，建立全面制度解決組織問題。"
+};
+
+const DISC_QS = [
+  { q: "當你和朋友一起用餐時，在選擇用餐或是吃什麼時，你常是：", opts: ["(1) 決定者：意見不同時，通常都是決定者。", "(2) 氣氛製造者：吃什麼，很能帶動情緒氣氛。", "(3) 附和者：隨便，沒意見。", "(4) 意見提供者：常去否定別人的提議，自己卻又沒意見。"] },
+  { q: "當你買衣服時，你是：", opts: ["(1) 不易受售貨員影響，「心中自有定見」。", "(2) 售貨員的親切及好的感受，常會促進你的購買。", "(3) 找熟悉的店購買。", "(4) 品質與價錢是否成比例，價錢是否合理？"] },
+  { q: "你的消費習慣是：", opts: ["(1) 找到要買的東西，付錢走人。", "(2) 很隨意的逛，不特定買什麼。", "(3) 有一定的消費習慣，不太喜歡變化。", "(4) 較注意東西好不好，較有成本觀念。"] },
+  { q: "你的朋友，以一句話來形容你，他們會說：", opts: ["(1) 蠻「鴨霸」的。", "(2) 熱情洋溢。", "(3) 溫和斯文。", "(4) 要求完美。"] },
+  { q: "你自認哪一種形容，最能表現你的特色：", opts: ["(1) 果敢的，能接受挑戰。", "(2) 生動活潑，不拘小節。", "(3) 愛傾聽，喜歡穩定。", "(4) 處世謹慎小心，重數據分析。"] },
+  { q: "你覺得做事的重點，應該是：", opts: ["(1) what，做什麼？重結果。", "(2) who，誰來做？重感受（過程）。", "(3) why，為何做？重品質。", "(4) how，怎麼做？重執行。"] },
+  { q: "與同事有意見衝突（或不同）時，你是：", opts: ["(1) 說服對方，聽從自己的意見。", "(2) 問其他同事或上司之意見，尋求支持。", "(3) 退讓，以和為貴。", "(4) 與衝突者協調，找尋最好的意見。"] },
+  { q: "什麼樣的工作環境，最能鼓舞你：", opts: ["(1) 能讓你決定事情，具領導地位的。", "(2) 同事相處愉快，處處受歡迎。", "(3) 穩定中求發展。", "(4) 講品質，重效率的工作。"] },
+  { q: "以下的溝通方式，哪一項最符合你：", opts: ["(1) 直接了當，較權威式的。", "(2) 表情豐富，肢體語言較多。", "(3) 先聽聽別人意見，而後溫和的表達自己的意見。", "(4) 不露感情的，理多於情，愛分析，較冷靜。"] },
+  { q: "在每一次會議中或公司決議提案時，你所扮演的角色為何：", opts: ["(1) 據理力爭者。", "(2) 協調者。", "(3) 贊同多數者。", "(4) 分析所有提案以供參考者。"] },
+  { q: "下列哪一項描述最符合你的處事風格：", opts: ["(1) 我做事一向以具體，短期能達到目標；決定快速。", "(2) 在本性上，我喜歡跟人交往，各式各樣的人都行。", "(3) 我不喜歡強出頭，寧可當後補。", "(4) 我是一個自我約束，很守紀律的人，凡事依既定目標行事。"] },
+  { q: "下列哪一項最符合你的偏好：", opts: ["(1) 我喜歡有變化，激烈且競爭的環境，是個可接受挑戰的人。", "(2) 我喜歡社交，也喜歡招待人。", "(3) 我喜歡成為小組的一份子，固守一般性程序。", "(4) 我會花很多時間去研究事與人。"] },
+  { q: "下列哪一項最符合你的心態：", opts: ["(1) 我喜歡按自己的方法做事，不在乎別人對我的觀感，只要成功。", "(2) 有人跟我意見不一致時，我會很難過（困擾）。", "(3) 我知道做些改變是有必要的，但覺得少冒險來的好。", "(4) 我對自己及他人的期望很高，為符合我的高標準。"] },
+  { q: "下列哪一項最符合你的優勢：", opts: ["(1) 我擅長於處理棘手的問題。", "(2) 我是個很熱心的人，我喜歡跟別人一起工作。", "(3) 我喜歡聽而不喜歡說話，開口都說得很委婉溫和。", "(4) 處理事我較不動感情，是就是，較少與人閒聊。"] },
+  { q: "下列哪一項最符合你的特質：", opts: ["(1) 我喜歡有競爭，有競爭才能把潛能完全發揮出來。", "(2) 我較感性，與人相處或處事較不注意細節。", "(3) 我是個理性的組員，順著群眾，具有高度的團體意識。", "(4) 對事我喜歡去研究，講求證據與保證。"] },
+  { q: "下列哪一項最接近你的真實面貌：", opts: ["(1) 我喜歡能力與權威，這是我想要的。", "(2) 我有時情緒化，置身於有趣事務中往往無法掌握時間。", "(3) 我喜歡按部就班，穩紮穩打，慢慢地做事。", "(4) 我很注意事務與人的細節。"] },
+  { q: "在團體或環境中，你通常會：", opts: ["(1) 對直接關係的環境，有喜歡去掌握及支配他人的傾向。", "(2) 在團體中喜歡打成一片，活活潑潑有氣氛。", "(3) 我較遵守傳統的步驟做事，不喜歡有很大的變化。", "(4) 在沒有掌握事實真相與更多資料之前，寧可保持現狀。"] },
+  { q: "下列哪一項最符合你的原則：", opts: ["(1) 在與人溝通時，直接了當的說，不喜歡兜圈子。", "(2) 我喜歡幫助人，相親相愛。", "(3) 我不喜歡多變化的環境，而要穩定安全的生活方式。", "(4) 凡事要求準確無誤，講求高品質、高標準的處事原則。"] },
+  { q: "下列哪一項最符合你的行事習慣：", opts: ["(1) 我不喜歡別人逗我開心，不喜歡太多話的人。", "(2) 我喜歡參加團體活動，因為與很多人在一起感覺很好。", "(3) 對事情沒有太多要求與意見，喜歡靜靜的有耐心的做。", "(4) 做事要有一套經過計劃設計的標準作業程序引導方向。"] },
+  { q: "下列哪一項最貼近你的寫照：", opts: ["(1) 我討厭別人告訴我事情該如何做，因我自有定見。", "(2) 生氣勃勃外向的人，別人與我一起工作就會激起熱心。", "(3) 喜歡獨處，與人生活在一起會儘量不去打擾他人。", "(4) 很少加入閒聊，話題有趣時會找更多資料進行外交策略。"] }
+];
+
+const DISC_TYPES = {
+  1: { name: "老虎型 — 實際（支配）型 (D)", color: "#dc2626", bible: "使徒保羅", desc: "代表實踐力、果斷力、支配、管理、目標導向、熱愛壓力及挑戰（以事為導向）。適合開拓事工與專案總責。" },
+  2: { name: "孔雀型 — 社交（影響）型 (I)", color: "#d97706", bible: "使徒彼得", desc: "愛表現、專注人際互動、善用群眾魅力、富創意（以人為導向）。適合主持、公關接待、活動企劃與小組凝聚。" },
+  3: { name: "無尾熊型 — 親切（安定）型 (S)", color: "#059669", bible: "摩西", desc: "喜愛安定、擁有最佳持續能力、有耐心且善於傾聽（以人為導向）。在專案中能扮演極佳的幕僚與關懷探訪角色。" },
+  4: { name: "貓頭鷹型 — 分析（謹慎）型 (C)", color: "#2563eb", bible: "使徒多馬", desc: "腦子精明、善於思考與規劃，具備縝密邏輯能力與高標準（以事為導向）。適合策略規劃、財務管理與流程把關。" },
+  5: { name: "變色龍型 — 全方位整合型", color: "#7c3aed", bible: "高度彈性協調者", desc: "D、I、S、C 四項特質均衡（差距不超過 1 分），善於折衝協調與跨部門溝通，能靈活融入各類團隊。" }
+};
+
+const VERBS = ["成就","讚美","擁抱","治癒","塑造","支持","組織","鼓舞","推動","教導","指導","決定","評估","共鳴","給予","照亮","探索","建造","傳遞","表達","發起","啟發","勸導","同行","陪伴","改善","釋放","服事"];
+
+// ==================== INITIALIZATION ====================
+document.getElementById("testDate").valueAsDate = new Date();
+
+function buildUI() {
+  // 000
+  let q000 = 0;
+  document.getElementById("container-000").innerHTML = SPIRITUAL_DIMS.map(d => {
+    const rows = d.qs.map(txt => {
+      q000++;
+      const idx = q000;
+      return `<div class="q-item">
+        <div class="q-text"><span class="q-badge">Q${idx}</span>${txt}</div>
+        <div class="scale-5">
+          ${[1,2,3,4,5].map(v => `<label class="opt-box"><input type="radio" name="s0_${idx}" value="${v}" onchange="saveState()" /><span>${v} ${["很少","偶爾","有時","經常","總是"][v-1]}</span></label>`).join("")}
+        </div>
+      </div>`;
+    }).join("");
+    return `<div class="card"><h3 style="margin-top:0; color:#1e3a8a;">${d.name}</h3>${rows}</div>`;
+  }).join("");
+
+  // 001
+  document.getElementById("container-001").innerHTML = QUESTIONS_001.map((txt, i) => {
+    const idx = i + 1;
+    return `<div class="q-item">
+      <div class="q-text"><span class="q-badge">Q${idx}</span>${txt}</div>
+      <div class="scale-5">
+        ${[1,2,3,4,5].map(v => `<label class="opt-box"><input type="radio" name="s1_${idx}" value="${v}" onchange="saveState()" /><span>${v} ${["不是特性","有時候","常常","大部份","真是特徵"][v-1]}</span></label>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  // 003
+  document.getElementById("container-003").innerHTML = ABILITIES_003.map((ab, i) => `
+    <label class="ability-card">
+      <input type="checkbox" name="s3_ab" value="${i}" onchange="updateAbilityCount(); saveState();" />
+      <div>
+        <div style="font-weight:700; font-size:0.94rem;">${i+1}. ${ab.name}</div>
+        <div style="font-size:0.8rem; color:#64748b;">${ab.desc}</div>
+      </div>
+    </label>
+  `).join("");
+
+  // 004a
+  let q4a = 0;
+  document.getElementById("container-004a").innerHTML = MBTI_DIMS.map(dim => {
+    const rows = dim.items.map(it => {
+      q4a++;
+      const idx = q4a;
+      return `<div class="q-item">
+        <div class="q-text"><span class="q-badge">Q${idx}</span>${it.p}</div>
+        <div class="choice-2">
+          <label class="choice-card"><input type="radio" name="s4a_${idx}" value="L" onchange="saveState()" /><span>（${dim.cL}）${it.l}</span></label>
+          <label class="choice-card"><input type="radio" name="s4a_${idx}" value="R" onchange="saveState()" /><span>（${dim.cR}）${it.r}</span></label>
+        </div>
+      </div>`;
+    }).join("");
+    return `<div class="card"><h3 style="margin-top:0; color:#5b21b6;">${dim.title}</h3>${rows}</div>`;
+  }).join("");
+
+  // 004b
+  document.getElementById("container-004b").innerHTML = DISC_QS.map((item, i) => {
+    const idx = i + 1;
+    return `<div class="q-item">
+      <div class="q-text"><span class="q-badge">Q${idx}</span>${item.q}</div>
+      <div class="disc-opts">
+        ${item.opts.map((opt, oIdx) => `<label class="disc-opt"><input type="radio" name="s4b_${idx}" value="${oIdx+1}" onchange="saveState()" /><span>${opt}</span></label>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+
+  // Verbs
+  document.getElementById("verb-bank").innerHTML = VERBS.map(v => `<span class="verb-tag" onclick="addVerb('${v}')">+ ${v}</span>`).join("");
+}
+
+function addVerb(v) {
+  for (const id of ["m_v1", "m_v2", "m_v3"]) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) { el.value = v; saveState(); return; }
+  }
+  document.getElementById("m_v3").value = v;
+  saveState();
+}
+
+function updateAbilityCount() {
+  const c = document.querySelectorAll('input[name="s3_ab"]:checked').length;
+  document.getElementById("ability-count-badge").textContent = `已選 ${c} / 26 項`;
+}
+
+// ==================== NAVIGATION & PERSISTENCE ====================
+function goStep(stepIdx) {
+  document.querySelectorAll(".step-panel").forEach((p, idx) => {
+    p.classList.toggle("active", idx === stepIdx);
+  });
+  document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === stepIdx);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  updateCompletionDots();
+}
+
+function updateCompletionDots() {
+  let doneCount = 0;
+  // Step 0: >=10 answered in 000
+  let c0 = 0; for (let i=1;i<=20;i++) if (document.querySelector(`input[name="s0_${i}"]:checked`)) c0++;
+  const d0 = c0 === 20; if (d0) doneCount++;
+
+  // Step 1: 80 in 001
+  let c1 = 0; for (let i=1;i<=80;i++) if (document.querySelector(`input[name="s1_${i}"]:checked`)) c1++;
+  const d1 = c1 === 80; if (d1) doneCount++;
+
+  // Step 2: heart
+  const d2 = Boolean(document.getElementById("h_q1").value.trim() || document.getElementById("h_sum_work").value.trim());
+  if (d2) doneCount++;
+
+  // Step 3: abilities
+  const d3 = document.querySelectorAll('input[name="s3_ab"]:checked').length > 0;
+  if (d3) doneCount++;
+
+  // Step 4: 28 in 004a
+  let c4a = 0; for (let i=1;i<=28;i++) if (document.querySelector(`input[name="s4a_${i}"]:checked`)) c4a++;
+  const d4a = c4a === 28; if (d4a) doneCount++;
+
+  // Step 5: 20 in 004b
+  let c4b = 0; for (let i=1;i<=20;i++) if (document.querySelector(`input[name="s4b_${i}"]:checked`)) c4b++;
+  const d4b = c4b === 20; if (d4b) doneCount++;
+
+  // Step 6: exp/mission
+  const d6 = Boolean(document.getElementById("e_spiritual").value.trim() || document.getElementById("m_final").value.trim() || document.getElementById("m_dream").value.trim());
+  if (d6) doneCount++;
+
+  const flags = [d0, d1, d2, d3, d4a, d4b, d6];
+  document.querySelectorAll(".tab-btn[data-step]").forEach(btn => {
+    const s = parseInt(btn.getAttribute("data-step"), 10);
+    if (s < 7) btn.classList.toggle("done", flags[s]);
+  });
+  document.getElementById("global-progress-text").textContent = `已完成模組：${doneCount} / 7（系統已自動儲存作答）`;
+}
+
+function saveState() {
+  const data = {
+    text: {},
+    radios: {},
+    checks: {
+      h_target: Array.from(document.querySelectorAll("#h-target-chips input:checked")).map(x => x.value),
+      h_ministry: Array.from(document.querySelectorAll("#h-ministry-chips input:checked")).map(x => x.value),
+      s3_ab: Array.from(document.querySelectorAll('input[name="s3_ab"]:checked')).map(x => x.value)
+    }
+  };
+  document.querySelectorAll("input[type='text'], input[type='email'], input[type='date'], textarea").forEach(el => {
+    if (el.id) data.text[el.id] = el.value;
+  });
+  document.querySelectorAll("input[type='radio']:checked").forEach(r => {
+    data.radios[r.name] = r.value;
+  });
+  try { localStorage.setItem("mac_shape_uk_v1", JSON.stringify(data)); } catch (e) {}
+  updateCompletionDots();
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("mac_shape_uk_v1");
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.text) {
+      Object.entries(data.text).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+    if (data.radios) {
+      Object.entries(data.radios).forEach(([name, val]) => {
+        const r = document.querySelector(`input[name="${name}"][value="${val}"]`);
+        if (r) r.checked = true;
+      });
+    }
+    if (data.checks) {
+      document.querySelectorAll("#h-target-chips input").forEach(cb => cb.checked = (data.checks.h_target || []).includes(cb.value));
+      document.querySelectorAll("#h-ministry-chips input").forEach(cb => cb.checked = (data.checks.h_ministry || []).includes(cb.value));
+      document.querySelectorAll('input[name="s3_ab"]').forEach(cb => cb.checked = (data.checks.s3_ab || []).includes(cb.value));
+    }
+    updateAbilityCount();
+    updateCompletionDots();
+  } catch (e) {}
+}
+
+function fillAllDemo() {
+  document.getElementById("userName").value = "陳恩典 Grace";
+  document.getElementById("userEmail").value = "grace.chan@example.com";
+  // 000
+  for (let i=1; i<=20; i++) {
+    const v = (i % 3 === 0) ? 5 : 4;
+    document.querySelector(`input[name="s0_${i}"][value="${v}"]`).checked = true;
+  }
+  // 001
+  const highQ = [2,18,33,61,73, 20,34,49,63,75, 14,30,46,58,72, 7,22,37,52,66];
+  for (let i=1; i<=80; i++) {
+    const v = highQ.includes(i) ? 5 : ((i % 2 === 0) ? 3 : 2);
+    document.querySelector(`input[name="s1_${i}"][value="${v}"]`).checked = true;
+  }
+  // 002
+  document.getElementById("h_q1").value = "透過聖經教導與溫暖陪伴，幫助初信者在信仰上扎根，並帶領身邊未信主的朋友認識基督。";
+  document.getElementById("h_q2").value = "看到家人和好友都信主得救，並且生命能夠成為別人的祝福與安慰。";
+  document.querySelectorAll("#h-target-chips input").forEach((cb, i) => cb.checked = [1, 6, 7].includes(i));
+  document.querySelectorAll("#h-ministry-chips input").forEach((cb, i) => cb.checked = [1, 2, 3].includes(i));
+  document.getElementById("h_q5").value = "在小組中接待新朋友、帶領查經分享，並關心需要陪伴的肢體。";
+  document.getElementById("h_sum_work").value = "教導真理、接待新朋友、關懷探訪";
+  document.getElementById("h_sum_people").value = "年青人、初信者、教會弟兄姊妹";
+  document.getElementById("h_sum_ideal").value = "陪伴初信者生命成長，帶領家人朋友信主";
+  // 003
+  document.querySelectorAll('input[name="s3_ab"]').forEach((cb, i) => cb.checked = [3, 6, 7, 9, 10, 20, 21].includes(i));
+  updateAbilityCount();
+  document.getElementById("a_word1").value = "善於聆聽";
+  document.getElementById("a_word2").value = "教導分析";
+  document.getElementById("a_word3").value = "熱情接待";
+  // 004a -> ENFJ
+  const p4a = ["L","L","R","L","L","L","R", "R","R","L","R","R","R","L", "R","R","R","R","L","R","R", "L","L","L","R","L","L","L"];
+  p4a.forEach((v, idx) => document.querySelector(`input[name="s4a_${idx+1}"][value="${v}"]`).checked = true);
+  // 004b -> S (3)
+  const p4b = [3,3,2,3,3,2,3,3,3,2,3,3,3,3,3,3,2,2,3,3];
+  p4b.forEach((v, idx) => document.querySelector(`input[name="s4b_${idx+1}"][value="${v}"]`).checked = true);
+  // 005
+  document.getElementById("e_spiritual").value = "在大學期間經歷信仰低潮時，透過小組查經與禱告重新經歷神的真實與同在，立志一生跟隨主。";
+  document.getElementById("e_painful").value = "曾面對職場轉型與親人患病的壓力，在軟弱中體會神的安慰，如今更能體恤並陪伴焦慮中的人。";
+  document.getElementById("e_edu").value = "主修教育與傳理，喜愛整理知識與分析人的需要。";
+  document.getElementById("e_work").value = "從事培訓與專案協調工作，擅長溝通整合與帶領團隊。";
+  document.getElementById("e_ministry").value = "擔任小組副組長及新朋友接待，看見初信者穩定成長最有滿足感。";
+  document.getElementById("m_t1").value = "真誠";
+  document.getElementById("m_t2").value = "聆聽";
+  document.getElementById("m_t3").value = "組織";
+  document.getElementById("m_q1").value = "熱情";
+  document.getElementById("m_q2").value = "憐憫";
+  document.getElementById("m_q3").value = "勇敢";
+  document.getElementById("m_v1").value = "鼓舞";
+  document.getElementById("m_v2").value = "教導";
+  document.getElementById("m_v3").value = "同行";
+  document.getElementById("m_dream").value = "生命結連，培育主的門徒";
+  document.getElementById("m_final").value = "真誠熱情、生命結連，啟發並培育主的門徒。";
+
+  saveState();
+  alert("已為您填入全套 7 個模組的範例資料！您可逐頁檢視，或直接點擊「SHAPE 報告總覽」查看彙整結果。");
+}
+
+function clearAllData() {
+  if (!confirm("確定要清除所有問卷填答紀錄嗎？")) return;
+  localStorage.removeItem("mac_shape_uk_v1");
+  document.querySelectorAll("input[type='text'], input[type='email'], textarea").forEach(el => el.value = "");
+  document.querySelectorAll("input[type='radio'], input[type='checkbox']").forEach(el => el.checked = false);
+  updateAbilityCount();
+  updateCompletionDots();
+  goStep(0);
+}
+
+function esc(s) {
+  return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// ==================== MASTER REPORT GENERATOR ====================
+function openMasterReport() {
+  // User info
+  const name = document.getElementById("userName").value.trim() || "（未填寫姓名）";
+  const email = document.getElementById("userEmail").value.trim() || "未提供電郵";
+  const date = document.getElementById("testDate").value || "";
+  document.getElementById("rep-user-info").textContent = `姓名：${name}　｜　E-mail：${email}　｜　報告日期：${date}`;
+
+  // Mission Statement
+  const tList = ["m_t1","m_t2","m_t3"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  const qList = ["m_q1","m_q2","m_q3"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  const vList = ["m_v1","m_v2","m_v3"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  const dream = document.getElementById("m_dream").value.trim();
+  const finalStmt = document.getElementById("m_final").value.trim();
+
+  const headline = finalStmt || (tList.length || dream ? `${tList.join("、")}，${vList.join("、")}，${dream}` : "（尚未填寫人生使命宣言，請至「005 經驗與使命」分頁完成）");
+  document.getElementById("rep-mission-box").innerHTML = `
+    <div style="font-size:0.86rem; font-weight:700; color:#92400e; letter-spacing:1px;">✦ 我的人生使命宣言（Personal Mission Statement）✦</div>
+    <div style="font-size:1.45rem; font-weight:900; color:#78350f; margin:0.4rem 0;">「${esc(headline)}」</div>
+    ${(tList.length || qList.length || vList.length || dream) ? `<div style="font-size:0.86rem; color:#451a03;">才華特質：<strong>${esc(tList.join("、")||"-")}</strong> ｜ 渴求質素：<strong>${esc(qList.join("、")||"-")}</strong> ｜ 行動傾向：<strong>${esc(vList.join("、")||"-")}</strong> ｜ 夢想貢獻：<strong>${esc(dream||"-")}</strong></div>` : ""}
+  `;
+
+  // 001 Spiritual Gifts
+  const giftScores = GIFTS_001.map(g => {
+    let sum = 0, ans = 0;
+    g.q.forEach(qIdx => {
+      const r = document.querySelector(`input[name="s1_${qIdx}"]:checked`);
+      if (r) { sum += parseInt(r.value, 10); ans++; }
+    });
+    return { name: g.zh, score: sum, ans };
+  });
+  const totalAns001 = giftScores.reduce((a, b) => a + b.ans, 0);
+  if (totalAns001 === 0) {
+    document.getElementById("rep-001-top").innerHTML = `<span style="color:#64748b; font-size:0.88rem;">尚未作答 001 屬靈恩賜問卷</span>`;
+    document.getElementById("rep-001-table").innerHTML = "";
+  } else {
+    const sorted = [...giftScores].sort((a, b) => b.score - a.score);
+    sorted.forEach((item, idx) => {
+      item.rank = (idx > 0 && item.score === sorted[idx-1].score) ? sorted[idx-1].rank : idx + 1;
+    });
+    const topThreshold = sorted[1] ? sorted[1].score : sorted[0].score;
+    const topItems = sorted.filter(x => x.score >= topThreshold);
+    document.getElementById("rep-001-top").innerHTML = `
+      <div style="font-size:0.8rem; font-weight:700; color:#0f766e;">首兩名／最高分屬靈恩賜（已答 ${totalAns001}/80 題）</div>
+      <div style="font-size:1.05rem; font-weight:800; color:#134e4a; margin-top:0.2rem;">
+        ${topItems.map(t => `${t.name}（${t.score}分・第${t.rank}名）`).join("、")}
+      </div>
+    `;
+    const alphaSorted = [...sorted].sort((a, b) => a.name.localeCompare(b.name, "zh-Hant"));
+    document.getElementById("rep-001-table").innerHTML = `
+      <table class="mini-table">
+        <thead><tr><th>恩賜（按筆劃/順序）</th><th style="width:52px;">總分</th><th style="width:52px;">排名</th></tr></thead>
+        <tbody>
+          ${alphaSorted.map(g => `
+            <tr style="${g.rank <= 2 ? 'background:#f0fdfa; font-weight:700;' : ''}">
+              <td>${g.name}</td>
+              <td>${g.score}</td>
+              <td>第 ${g.rank} 名</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  // 000 Spiritual Growth
+  let s0Score = 0, s0Ans = 0;
+  for (let i=1; i<=20; i++) {
+    const r = document.querySelector(`input[name="s0_${i}"]:checked`);
+    if (r) { s0Score += parseInt(r.value, 10); s0Ans++; }
+  }
+  if (s0Ans === 0) {
+    document.getElementById("rep-000-box").innerHTML = `<span style="color:#64748b; font-size:0.88rem;">尚未填寫 000 靈命成長表</span>`;
+  } else {
+    const level = s0Score >= 80 ? "靈命成熟期" : (s0Score >= 60 ? "靈命成長期" : (s0Score >= 40 ? "靈命起步期" : "靈命萌芽期"));
+    document.getElementById("rep-000-box").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#eff6ff; padding:0.75rem 1rem; border-radius:8px; border:1px solid #bfdbfe;">
+        <div>
+          <div style="font-size:0.8rem; color:#1e3a8a; font-weight:700;">靈命成長分數（已答 ${s0Ans}/20 題）</div>
+          <div style="font-size:0.95rem; font-weight:700; color:#1e293b;">${level}</div>
+        </div>
+        <div style="font-size:1.85rem; font-weight:900; color:#1e3a8a;">${s0Score} <span style="font-size:0.85rem; font-weight:600;">分</span></div>
+      </div>
+    `;
+  }
+
+  // 002 Heart Summary
+  const hTargets = Array.from(document.querySelectorAll("#h-target-chips input:checked")).map(x => x.value);
+  const hTargetOther = document.getElementById("h_q3_other").value.trim();
+  if (hTargetOther) hTargets.push(hTargetOther);
+
+  const hMins = Array.from(document.querySelectorAll("#h-ministry-chips input:checked")).map(x => x.value);
+  const hMinOther = document.getElementById("h_q4_other").value.trim();
+  if (hMinOther) hMins.push(hMinOther);
+
+  const wSum = document.getElementById("h_sum_work").value.trim() || hMins.join("、") || "（未填寫）";
+  const pSum = document.getElementById("h_sum_people").value.trim() || hTargets.join("、") || "（未填寫）";
+  const iSum = document.getElementById("h_sum_ideal").value.trim() || document.getElementById("h_q2").value.trim() || "（未填寫）";
+  document.getElementById("rep-002-box").innerHTML = `
+    <table class="mini-table">
+      <tr><th style="width:88px;">工作類型</th><td>${esc(wSum)}</td></tr>
+      <tr><th>服事對象</th><td>${esc(pSum)}</td></tr>
+      <tr><th>事奉理想</th><td>${esc(iSum)}</td></tr>
+    </table>
+  `;
+
+  // 003 Abilities Summary
+  const checkedAbIdx = new Set(Array.from(document.querySelectorAll('input[name="s3_ab"]:checked')).map(x => parseInt(x.value, 10)));
+  const aWords = ["a_word1","a_word2","a_word3"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  document.getElementById("rep-003-box").innerHTML = `
+    <div style="background:#ecfdf5; border:1px solid #a7f3d0; padding:0.6rem 0.85rem; border-radius:8px; margin-bottom:0.65rem; font-size:0.88rem;">
+      <strong>總結我的才能：</strong>${aWords.length ? esc(aWords.join("、")) : "（未填寫三個詞彙）"}
+    </div>
+    <div style="max-height:290px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:6px;">
+      <table class="mini-table">
+        <thead><tr><th style="width:56px;">狀態</th><th>才華範疇</th><th>相關工作</th></tr></thead>
+        <tbody>
+          ${ABILITIES_003.map((ab, idx) => `
+            <tr style="${checkedAbIdx.has(idx) ? 'background:#f0fdf4;' : ''}">
+              <td>${checkedAbIdx.has(idx) ? '<span class="pill-yes">具備</span>' : '<span class="pill-no">沒有</span>'}</td>
+              <td style="font-weight:600;">${ab.name}</td>
+              <td style="font-size:0.8rem; color:#475569;">${ab.desc}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  // 004a MBTI
+  let ans4a = 0;
+  for (let i=1; i<=28; i++) if (document.querySelector(`input[name="s4a_${i}"]:checked`)) ans4a++;
+  if (ans4a === 0) {
+    document.getElementById("rep-004a-box").innerHTML = `<span style="color:#64748b; font-size:0.88rem;">尚未作答 004a MBTI 性格問卷</span>`;
+  } else {
+    let mbtiType = "";
+    const dimRows = MBTI_DIMS.map((dim, dIdx) => {
+      let l = 0, r = 0;
+      for (let k=1; k<=7; k++) {
+        const sel = document.querySelector(`input[name="s4a_${dIdx*7+k}"]:checked`);
+        if (sel) { if (sel.value === "L") l++; else r++; }
+      }
+      mbtiType += (l > r) ? dim.cL : ((r > l) ? dim.cR : `${dim.cL}/${dim.cR}`);
+      return `<tr><td>${dim.cL}/${dim.cR}</td><td>${dim.nL}：<strong>${l}</strong></td><td>${dim.nR}：<strong>${r}</strong></td></tr>`;
+    }).join("");
+    const cleanCode = mbtiType.replace(/\/./g, "");
+    document.getElementById("rep-004a-box").innerHTML = `
+      <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:0.6rem;">
+        <div style="font-size:0.8rem; color:#5b21b6; font-weight:700;">主要類型（已答 ${ans4a}/28 題）</div>
+        <div style="font-size:1.35rem; font-weight:900; color:#4c1d95;">${mbtiType}</div>
+        <div style="font-size:0.82rem; color:#334155; margin-top:0.2rem;">${MBTI_DESC[cleanCode] || ""}</div>
+      </div>
+      <table class="mini-table"><tbody>${dimRows}</tbody></table>
+    `;
+  }
+
+  // 004b DISC
+  const discCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  let ans4b = 0;
+  for (let i=1; i<=20; i++) {
+    const sel = document.querySelector(`input[name="s4b_${i}"]:checked`);
+    if (sel) { discCounts[parseInt(sel.value, 10)]++; ans4b++; }
+  }
+  if (ans4b === 0) {
+    document.getElementById("rep-004b-box").innerHTML = `<span style="color:#64748b; font-size:0.88rem;">尚未作答 004b DISC 測驗</span>`;
+  } else {
+    const vals = [discCounts[1], discCounts[2], discCounts[3], discCounts[4]];
+    const maxV = Math.max(...vals);
+    const minV = Math.min(...vals);
+    let winKey = 1;
+    if (ans4b === 20 && (maxV - minV <= 1)) winKey = 5;
+    else {
+      for (const k of [1,2,3,4]) if (discCounts[k] === maxV) { winKey = k; break; }
+    }
+    const prof = DISC_TYPES[winKey];
+    document.getElementById("rep-004b-box").innerHTML = `
+      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:0.6rem;">
+        <div style="font-size:0.8rem; color:#92400e; font-weight:700;">主要行為風格（已答 ${ans4b}/20 題）</div>
+        <div style="font-size:1.05rem; font-weight:900; color:${prof.color};">${prof.name}</div>
+        <div style="font-size:0.8rem; color:#78350f; font-weight:600;">聖經典型人物：${prof.bible}</div>
+        <div style="font-size:0.82rem; color:#334155; margin-top:0.2rem;">${prof.desc}</div>
+      </div>
+      <table class="mini-table">
+        <tr><th>1 (D 老虎)</th><th>2 (I 孔雀)</th><th>3 (S 無尾熊)</th><th>4 (C 貓頭鷹)</th></tr>
+        <tr><td style="text-align:center; font-weight:800;">${discCounts[1]}</td><td style="text-align:center; font-weight:800;">${discCounts[2]}</td><td style="text-align:center; font-weight:800;">${discCounts[3]}</td><td style="text-align:center; font-weight:800;">${discCounts[4]}</td></tr>
+      </table>
+    `;
+  }
+
+  // 005 Experiences
+  const expItems = [
+    { k: "屬靈經驗", v: document.getElementById("e_spiritual").value.trim() },
+    { k: "痛苦經驗", v: document.getElementById("e_painful").value.trim() },
+    { k: "教育經驗", v: document.getElementById("e_edu").value.trim() },
+    { k: "工作經驗", v: document.getElementById("e_work").value.trim() },
+    { k: "事奉經驗", v: document.getElementById("e_ministry").value.trim() }
+  ];
+  document.getElementById("rep-005-box").innerHTML = `
+    <table class="mini-table">
+      ${expItems.map(it => `<tr><th style="width:76px;">${it.k}</th><td style="font-size:0.82rem;">${it.v ? esc(it.v) : "<span style='color:#94a3b8;'>未填寫</span>"}</td></tr>`).join("")}
+    </table>
+  `;
+
+  goStep(7);
+}
+
+function exportJSON() {
+  saveState();
+  const raw = localStorage.getItem("mac_shape_uk_v1") || "{}";
+  const blob = new Blob([raw], { type: "application/json" });
+  const a = document.createElement("a");
+  const name = document.getElementById("userName").value.trim() || "SHAPE_Backup";
+  a.href = URL.createObjectURL(blob);
+  a.download = `${name}_SHAPE_作答備份.json`;
+  a.click();
+}
+
+buildUI();
+loadState();
+</script>
+</body>
+</html>
